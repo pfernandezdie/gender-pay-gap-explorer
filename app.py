@@ -1,0 +1,113 @@
+
+import streamlit as st
+import pandas as pd
+import plotly.express as px
+
+st.set_page_config(
+    page_title="Gender Pay Gap Explorer",
+    page_icon="📊",
+    layout="wide"
+)
+
+@st.cache_data
+def cargar_datos():
+    return pd.read_csv("gender_pay_gap.csv")
+
+df = cargar_datos()
+
+st.title("Gender Pay Gap Explorer")
+st.markdown(
+    "### Explorando la brecha salarial de género en Europa"
+)
+st.markdown(
+    "Análisis de diferencias entre países, años y sectores económicos."
+)
+
+st.sidebar.header("Filtros")
+
+paises = sorted(df["country"].unique())
+pais = st.sidebar.selectbox("País", paises, index=paises.index("Spain"))
+
+anios = sorted(df["year"].dropna().unique())
+anio = st.sidebar.slider(
+    "Año",
+    int(min(anios)),
+    int(max(anios)),
+    2024
+)
+
+sectores = ["Todos"] + sorted(df["sector"].unique())
+sector = st.sidebar.selectbox("Sector económico", sectores)
+
+datos = df[
+    (df["country"] == pais) &
+    (df["year"] == anio)
+].dropna(subset=["gap"])
+
+if sector != "Todos":
+    datos = datos[datos["sector"] == sector]
+
+if datos.empty:
+    st.warning("No hay datos disponibles para esta selección.")
+else:
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("Brecha media", f"{datos['gap'].mean():.1f}%")
+    c2.metric("Valor máximo", f"{datos['gap'].max():.1f}%")
+    c3.metric("Valor mínimo", f"{datos['gap'].min():.1f}%")
+
+    fig1 = px.bar(
+        datos.sort_values("gap"),
+        x="gap",
+        y="sector",
+        orientation="h",
+        color="gap",
+        color_continuous_scale="RdYlGn_r",
+        title=f"Brecha salarial por sector · {pais} · {anio}"
+    )
+    fig1.add_vline(x=0, line_dash="dash", line_color="black")
+    st.plotly_chart(fig1, use_container_width=True)
+
+    evolucion = df[df["country"] == pais].dropna(subset=["gap"])
+
+    if sector != "Todos":
+        evolucion = evolucion[evolucion["sector"] == sector]
+
+    fig2 = px.line(
+        evolucion,
+        x="year",
+        y="gap",
+        color="sector",
+        title=f"Evolución temporal · {pais}",
+        labels={"year": "Año", "gap": "Brecha salarial (%)"}
+    )
+    st.plotly_chart(fig2, use_container_width=True)
+
+    sector_comun = (
+        "Industry, construction and services "
+        "(except public administration, defense, compulsory social security)"
+    )
+
+    comparacion = df[
+        (df["year"] == anio) &
+        (df["sector"] == sector_comun)
+    ].dropna(subset=["gap"])
+
+    fig3 = px.bar(
+        comparacion.sort_values("gap"),
+        x="gap",
+        y="country",
+        orientation="h",
+        title=f"Comparación internacional · {anio}",
+        labels={"gap": "Brecha salarial (%)", "country": "País"}
+    )
+    st.plotly_chart(fig3, use_container_width=True)
+
+st.markdown("---")
+st.caption(
+    "Fuente: Eurostat, dataset earn_gr_gpgr2. "
+    "La brecha salarial no mide por sí sola discriminación salarial "
+    "por igual trabajo. Los valores negativos indican que el promedio "
+    "de remuneración horaria femenina supera al masculino. "
+    "Algunos datos recientes pueden ser provisionales."
+)
