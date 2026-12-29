@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -102,6 +101,58 @@ else:
         labels={"gap": "Brecha salarial (%)", "country": "País"}
     )
     st.plotly_chart(fig3, use_container_width=True)
+
+
+    # Mapa europeo de la brecha salarial
+    st.markdown("## Brecha salarial en el mapa europeo")
+    st.markdown(
+        f"Distribución geográfica de la brecha salarial por país en {anio}. "
+        "Selecciona otro año en el filtro lateral para explorar su evolución."
+    )
+
+    sector_comun = (
+        "Industry, construction and services "
+        "(except public administration, defense, compulsory social security)"
+    )
+
+    df_mapa = df[
+        (df["year"] == anio) &
+        (df["sector"] == sector_comun)
+    ].dropna(subset=["gap"]).copy()
+
+    if df_mapa.empty:
+        st.warning("No hay datos disponibles para el mapa en este año.")
+    else:
+        fig4 = px.choropleth(
+            df_mapa,
+            locations="country",
+            locationmode="country names",
+            color="gap",
+            hover_name="country",
+            color_continuous_scale="RdYlGn_r",
+            title=f"Brecha salarial de género en Europa ({anio})",
+            labels={"gap": "Brecha salarial (%)"}
+        )
+
+        fig4.update_geos(
+            scope="europe",
+            showframe=False,
+            showcoastlines=True,
+            showcountries=True,
+            fitbounds="locations",
+            lataxis_range=[30, 72],
+            lonaxis_range=[-15, 40]
+        )
+
+        fig4.update_layout(
+            template="plotly_white",
+            height=700,
+            margin=dict(l=0, r=0, t=50, b=0),
+            coloraxis_colorbar=dict(title="Brecha salarial (%)")
+        )
+
+        st.plotly_chart(fig4, use_container_width=True)
+
 
 st.markdown("---")
 st.caption(
