@@ -4,9 +4,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-# ============================================================
-# CONFIGURACIÓN
-# ============================================================
+# Configuracion
 
 st.set_page_config(
     page_title="Gender Pay Gap Explorer",
@@ -14,9 +12,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# ============================================================
-# DISEÑO VISUAL
-# ============================================================
+# Diseño visual
 
 st.markdown("""
 <style>
@@ -72,9 +68,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ============================================================
-# CARGA DE DATOS
-# ============================================================
+# Carga de datos
 
 @st.cache_data
 def cargar_datos():
@@ -100,12 +94,9 @@ def cargar_datos():
 
 df = cargar_datos()
 
-# ============================================================
-# IDENTIFICACIÓN DE AGREGADOS
-# ============================================================
+# Identificacion de agregados
 
-# Agregados geográficos de Eurostat que no deben aparecer
-# como si fueran países individuales en el ranking.
+# Agregados geográficos de Eurostat que no deben aparecer como si fueran países individuales en el ranking.
 
 AGREGADOS_GEOGRAFICOS = [
     "European Union",
@@ -196,9 +187,7 @@ def es_agregado_sector(nombre):
 df["es_agregado_pais"] = df["country"].apply(es_agregado_geografico)
 df["es_agregado_sector"] = df["sector"].apply(es_agregado_sector)
 
-# ============================================================
-# CABECERA
-# ============================================================
+# Cabecera
 
 st.title("Gender Pay Gap Explorer")
 
@@ -232,9 +221,7 @@ with st.expander("Pregunta de investigación y objetivo", expanded=True):
     si existe discriminación salarial por igual trabajo.
     """)
 
-# ============================================================
-# FILTROS
-# ============================================================
+# Filtros
 
 st.sidebar.header("Filtros")
 
@@ -266,9 +253,7 @@ sector_seleccionado = st.sidebar.selectbox(
     ["Todos"] + sectores
 )
 
-# ============================================================
-# DATOS DEL PAÍS SELECCIONADO
-# ============================================================
+# Datos del pais seleccionado
 
 df_pais = df[
     (df["country"] == pais_seleccionado) &
@@ -287,9 +272,7 @@ if sector_seleccionado != "Todos":
 else:
     df_pais_filtrado = df_pais_sectores.copy()
 
-# ============================================================
-# ANÁLISIS DEL PAÍS SELECCIONADO
-# ============================================================
+# Analisis del pais seleccionado
 
 st.header("Análisis del país seleccionado")
 
@@ -308,9 +291,7 @@ if not df_pais_filtrado.empty:
 else:
     st.warning("No hay datos para la selección actual.")
 
-# ============================================================
-# BRECHA SALARIAL POR SECTOR
-# ============================================================
+# Brecha salarial por sector
 
 st.subheader(
     f"Brecha salarial por sector · {pais_seleccionado} · {anio_seleccionado}"
@@ -377,9 +358,7 @@ if not df_pais_sectores.empty:
 else:
     st.info("No hay información sectorial disponible.")
 
-# ============================================================
-# EVOLUCIÓN TEMPORAL
-# ============================================================
+# Evolucion temporal
 
 st.subheader(f"Evolución temporal · {pais_seleccionado}")
 
@@ -480,9 +459,7 @@ if not df_temporal.empty:
 else:
     st.info("No hay datos temporales disponibles.")
 
-# ============================================================
-# COMPARACIÓN INTERNACIONAL
-# ============================================================
+# Comparacion internacional
 
 st.divider()
 
@@ -562,9 +539,7 @@ else:
         "en el año indicado."
     )
 
-# ============================================================
-# EVOLUCIÓN DE ESPAÑA FRENTE A EUROPA
-# ============================================================
+# Evolucion de España frente a Europa
 
 st.divider()
 
@@ -685,9 +660,7 @@ if not df_comparacion.empty:
 else:
     st.info("No hay datos suficientes para esta comparación.")
 
-# ============================================================
-# MAPA EUROPEO
-# ============================================================
+# Mapa europeo
 
 st.divider()
 
@@ -791,9 +764,7 @@ if not df_mapa.empty:
 else:
     st.warning("No hay datos disponibles para el mapa en este año.")
 
-# ============================================================
-# INTERPRETACIÓN AUTOMÁTICA
-# ============================================================
+# Interpretacion automatica
 
 st.divider()
 
@@ -832,9 +803,7 @@ if not df_internacional.empty:
         "y económicas entre países europeos."
     )
 
-# ============================================================
-# ADVERTENCIA SOBRE DATOS PROVISIONALES
-# ============================================================
+# Advertencia sobre datos provisionales
 
 datos_provisionales = df[
     df["flag"].str.contains("p", case=False, na=False)
@@ -850,9 +819,7 @@ if not datos_provisionales.empty:
     </div>
     """, unsafe_allow_html=True)
 
-# ============================================================
-# FUENTE Y NOTAS METODOLÓGICAS
-# ============================================================
+# Fuente y notas metodologicas
 
 st.divider()
 
