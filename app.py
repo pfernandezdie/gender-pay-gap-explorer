@@ -8,36 +8,55 @@ st.set_page_config(
     layout="wide"
 )
 
+
 st.markdown("""
 <style>
     .stApp {
         background-color: #F5F7FA;
-        color: #1F2937;
+        color: #263445;
     }
 
-    h1, h2, h3 {
-        color: #17365D;
+    h1, h2, h3, p, label {
+        color: #263445 !important;
     }
 
     [data-testid="stMetric"] {
-        background-color: white;
-        border: 1px solid #E1E7EF;
+        background-color: #FFFFFF;
+        border: 1px solid #DCE3EC;
         padding: 18px;
         border-radius: 12px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    [data-testid="stMetricLabel"] p {
+        color: #526174 !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #17365D !important;
+    }
+
+    [data-testid="stMetricDelta"] {
+        color: #526174 !important;
     }
 
     section[data-testid="stSidebar"] {
         background-color: #EAF0F6;
     }
 
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p {
+        color: #263445 !important;
+    }
+
     div[data-testid="stPlotlyChart"] {
-        background-color: white;
+        background-color: #FFFFFF;
+        border: 1px solid #DCE3EC;
         border-radius: 12px;
         padding: 10px;
     }
 </style>
 """, unsafe_allow_html=True)
+
 
 @st.cache_data
 def cargar_datos():
@@ -225,7 +244,7 @@ else:
         )
     )         
 
-st.plotly_chart(fig4, use_container_width=True)
+        st.plotly_chart(fig4, use_container_width=True)
 
 
 # Interpretación automática del mapa
