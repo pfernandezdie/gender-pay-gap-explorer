@@ -225,41 +225,41 @@ else:
         )
     )         
 
-    st.plotly_chart(fig4, use_container_width=True)
+        st.plotly_chart(fig4, use_container_width=True)
 
 
-        # Interpretación automática del mapa
-        df_interpretacion = df_mapa.sort_values("gap")
+# Interpretación automática del mapa
+df_interpretacion = df_mapa.sort_values("gap")
 
-        pais_menor = df_interpretacion.iloc[0]
-        pais_mayor = df_interpretacion.iloc[-1]
+pais_menor = df_interpretacion.iloc[0]
+pais_mayor = df_interpretacion.iloc[-1]
 
-        st.markdown("### ¿Qué observamos en Europa?")
+st.markdown("### ¿Qué observamos en Europa?")
 
-        col1, col2 = st.columns(2)
+col1, col2 = st.columns(2)
 
-        col1.metric(
-          "Menor brecha salarial",
-          pais_menor["country"],
-          f"{pais_menor['gap']:.1f}%",
-          delta=None
-        )
+col1.metric(
+  "Menor brecha salarial",
+  pais_menor["country"],
+  f"{pais_menor['gap']:.1f}%",
+  delta=None
+)
 
-        col2.metric(
-            "Mayor brecha salarial",
-            pais_mayor["country"],
-            f"{pais_mayor['gap']:.1f}%",
-            delta=None
-        )
+col2.metric(
+    "Mayor brecha salarial",
+     pais_mayor["country"],
+     f"{pais_mayor['gap']:.1f}%",
+     delta=None
+)
 
-        st.markdown(
-            f"En **{anio}**, la brecha salarial más elevada se registra en "
-            f"**{pais_mayor['country']} ({pais_mayor['gap']:.1f}%)**, "
-            f"mientras que el valor más bajo corresponde a "
-            f"**{pais_menor['country']} ({pais_menor['gap']:.1f}%)**. "
-            "Estas diferencias reflejan la diversidad de estructuras "
-            "laborales y económicas entre países europeos."
-        )
+st.markdown(
+     f"En **{anio}**, la brecha salarial más elevada se registra en "
+     f"**{pais_mayor['country']} ({pais_mayor['gap']:.1f}%)**, "
+     f"mientras que el valor más bajo corresponde a "
+     f"**{pais_menor['country']} ({pais_menor['gap']:.1f}%)**. "
+     "Estas diferencias reflejan la diversidad de estructuras "
+     "laborales y económicas entre países europeos."
+)
 
 st.markdown("---")
 st.caption(
