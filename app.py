@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -498,12 +497,12 @@ else:
     )
 
     fig4.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="#1F2937",
-        plot_bgcolor="#1F2937",
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
         font=dict(
             family="Arial",
-            color="#FFFFFF",
+            color="#263445",
             size=14
         ),
         height=700,
@@ -515,8 +514,8 @@ else:
         ),
         coloraxis_colorbar=dict(
             title="Brecha salarial (%)",
-            tickfont=dict(color="#FFFFFF"),
-            title_font=dict(color="#FFFFFF")
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445")
         )
     )
 
@@ -545,14 +544,14 @@ else:
         "Menor brecha salarial",
         pais_menor["country"],
         f"{pais_menor['gap']:.1f}%",
-        delta_color="off"
+        delta_color="normal"
     )
 
     col2.metric(
         "Mayor brecha salarial",
         pais_mayor["country"],
         f"{pais_mayor['gap']:.1f}%",
-        delta_color="off"
+        delta_color="normal"
     )
 
     st.markdown(
