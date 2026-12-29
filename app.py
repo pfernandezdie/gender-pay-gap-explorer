@@ -3,78 +3,139 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+# --------------------------------------------------
+# CONFIGURACIÓN
+# --------------------------------------------------
+
 st.set_page_config(
     page_title="Gender Pay Gap Explorer",
     page_icon="📊",
     layout="wide"
 )
 
-# Estilo visual
+# --------------------------------------------------
+# DISEÑO VISUAL - TEMA CLARO
+# --------------------------------------------------
 
 st.markdown("""
 <style>
-    .stApp {
-        background-color: #F5F7FA;
-        color: #263445;
-    }
 
-    h1, h2, h3 {
-        color: #17365D !important;
-    }
+/* Fondo y texto general */
+.stApp {
+    background-color: #F5F7FA;
+    color: #263445;
+}
 
-    p, label, span {
-        color: #263445;
-    }
+html, body, [class*="css"] {
+    color: #263445;
+}
 
-    section[data-testid="stSidebar"] {
-        background-color: #EAF0F6;
-    }
+h1, h2, h3, h4, p, label, span {
+    color: #263445;
+}
 
-    section[data-testid="stSidebar"] h1,
-    section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3,
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] p {
-        color: #263445 !important;
-    }
+/* Cabecera superior */
+header[data-testid="stHeader"] {
+    background-color: #F5F7FA;
+}
 
-    [data-testid="stMetric"] {
-        background-color: #FFFFFF;
-        border: 1px solid #DCE3EC;
-        padding: 18px;
-        border-radius: 12px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
+[data-testid="stToolbar"] {
+    background-color: #F5F7FA;
+}
 
-    [data-testid="stMetricLabel"] p {
-        color: #526174 !important;
-    }
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background-color: #EAF0F6;
+}
 
-    [data-testid="stMetricValue"] {
-        color: #17365D !important;
-    }
+section[data-testid="stSidebar"] > div {
+    background-color: #EAF0F6;
+}
 
-    div[data-testid="stPlotlyChart"] {
-        background-color: #FFFFFF;
-        border: 1px solid #DCE3EC;
-        border-radius: 12px;
-        padding: 10px;
-    }
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label {
+    color: #263445 !important;
+}
 
-    div[data-baseweb="select"] > div {
-        background-color: #FFFFFF;
-        color: #263445;
-        border-color: #CBD5E1;
-    }
+/* Selectores: país y sector */
+div[data-baseweb="select"] > div {
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+    border: 1px solid #C9D3E0 !important;
+    border-radius: 8px !important;
+}
 
-    div[data-testid="stMarkdownContainer"] {
-        color: #263445;
-    }
+div[data-baseweb="select"] input {
+    color: #263445 !important;
+}
+
+div[data-baseweb="select"] svg {
+    fill: #263445 !important;
+}
+
+/* Opciones desplegables */
+div[data-baseweb="popover"] {
+    background-color: #FFFFFF !important;
+}
+
+div[data-baseweb="popover"] li {
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+}
+
+/* Slider */
+div[data-testid="stSlider"] p {
+    color: #263445 !important;
+}
+
+/* Métricas */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+[data-testid="stMetricLabel"] p {
+    color: #526174 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #17365D !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: #526174 !important;
+}
+
+/* Gráficos */
+div[data-testid="stPlotlyChart"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+/* Texto auxiliar */
+.stCaption {
+    color: #526174 !important;
+}
+
+/* Separadores */
+hr {
+    border-color: #DCE3EC;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# Carga de datos
+# --------------------------------------------------
+# CARGA DE DATOS
+# --------------------------------------------------
 
 @st.cache_data
 def cargar_datos():
@@ -83,51 +144,12 @@ def cargar_datos():
     datos["gap"] = pd.to_numeric(datos["gap"], errors="coerce")
     return datos
 
-
 df = cargar_datos()
 
 
-# Funcion para unificar el estilo de las gráficas
-
-def aplicar_estilo(fig):
-    fig.update_layout(
-        template="plotly_white",
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(
-            family="Arial",
-            color="#263445",
-            size=13
-        ),
-        title=dict(
-            font=dict(
-                family="Arial",
-                color="#17365D",
-                size=20
-            )
-        ),
-        margin=dict(l=30, r=30, t=70, b=40),
-        xaxis=dict(
-            title_font=dict(color="#263445"),
-            tickfont=dict(color="#526174"),
-            showgrid=True,
-            gridcolor="#E5EAF0",
-            zerolinecolor="#AAB4C3"
-        ),
-        yaxis=dict(
-            title_font=dict(color="#263445"),
-            tickfont=dict(color="#526174"),
-            showgrid=False
-        ),
-        legend=dict(
-            font=dict(color="#263445"),
-            bgcolor="#FFFFFF"
-        )
-    )
-    return fig
-
-
-# Titulo y presentacion
+# --------------------------------------------------
+# ENCABEZADO
+# --------------------------------------------------
 
 st.title("Gender Pay Gap Explorer")
 
@@ -136,23 +158,25 @@ st.markdown(
 )
 
 st.markdown(
-    "Análisis de diferencias entre países, años y sectores económicos."
+    "Análisis interactivo de las diferencias salariales entre "
+    "países, años y sectores económicos."
 )
 
-st.markdown(
-    "Explora la evolución temporal, compara países y observa "
-    "cómo varía la brecha salarial según el sector de actividad."
-)
+st.markdown("---")
 
 
-# Filtros
+# --------------------------------------------------
+# FILTROS
+# --------------------------------------------------
 
 st.sidebar.header("Filtros")
 
 paises = sorted(df["country"].dropna().unique())
 
 indice_espana = (
-    paises.index("Spain") if "Spain" in paises else 0
+    paises.index("Spain")
+    if "Spain" in paises
+    else 0
 )
 
 pais = st.sidebar.selectbox(
@@ -178,18 +202,22 @@ sector = st.sidebar.selectbox(
 )
 
 
-# Datos del pais y año seleccionados
+# --------------------------------------------------
+# DATOS DEL PAÍS SELECCIONADO
+# --------------------------------------------------
 
 datos = df[
     (df["country"] == pais) &
     (df["year"] == anio)
-].dropna(subset=["gap"]).copy()
+].dropna(subset=["gap"])
 
 if sector != "Todos":
     datos = datos[datos["sector"] == sector]
 
 
-# Metricas y gráficas principales
+# --------------------------------------------------
+# MÉTRICAS Y GRÁFICOS DEL PAÍS
+# --------------------------------------------------
 
 if datos.empty:
 
@@ -218,10 +246,9 @@ else:
         f"{datos['gap'].min():.1f}%"
     )
 
+    st.markdown("## Brecha salarial por sector")
 
-    # Grafica 1: brecha por sector
-
-    st.markdown("## Análisis por sector económico")
+    # Gráfico 1: comparación de sectores
 
     fig1 = px.bar(
         datos.sort_values("gap"),
@@ -230,28 +257,55 @@ else:
         orientation="h",
         color="gap",
         color_continuous_scale="RdYlGn_r",
-        title=f"Brecha salarial por sector · {pais} · {anio}",
         labels={
             "gap": "Brecha salarial (%)",
             "sector": "Sector económico"
-        }
+        },
+        title=f"Brecha salarial por sector · {pais} · {anio}"
     )
 
     fig1.add_vline(
         x=0,
         line_dash="dash",
-        line_color="#526174"
+        line_color="#263445"
     )
 
     fig1.update_layout(
-        height=650,
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#263445",
+            size=13
+        ),
+        title_font=dict(
+            color="#17365D",
+            size=20
+        ),
+        xaxis=dict(
+            title="Brecha salarial (%)",
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445"),
+            showgrid=True,
+            gridcolor="#E5EAF0",
+            zeroline=False
+        ),
+        yaxis=dict(
+            title="Sector económico",
+            tickfont=dict(color="#263445", size=12),
+            title_font=dict(color="#263445")
+        ),
         coloraxis_colorbar=dict(
-            title="Brecha (%)",
-            tickfont=dict(color="#526174")
-        )
+            title=dict(
+                text="Brecha (%)",
+                font=dict(color="#263445")
+            ),
+            tickfont=dict(color="#263445")
+        ),
+        margin=dict(l=20, r=30, t=70, b=30),
+        height=650
     )
-
-    fig1 = aplicar_estilo(fig1)
 
     st.plotly_chart(
         fig1,
@@ -259,13 +313,15 @@ else:
     )
 
 
-    # Grafica 2: evolucion temporal
+    # --------------------------------------------------
+    # GRÁFICO 2: EVOLUCIÓN TEMPORAL
+    # --------------------------------------------------
 
     st.markdown("## Evolución temporal")
 
     evolucion = df[
         df["country"] == pais
-    ].dropna(subset=["gap"]).copy()
+    ].dropna(subset=["gap"])
 
     if sector != "Todos":
         evolucion = evolucion[
@@ -277,7 +333,7 @@ else:
         x="year",
         y="gap",
         color="sector",
-        title=f"Evolución temporal de la brecha salarial · {pais}",
+        title=f"Evolución de la brecha salarial · {pais}",
         labels={
             "year": "Año",
             "gap": "Brecha salarial (%)",
@@ -286,11 +342,45 @@ else:
     )
 
     fig2.update_layout(
-        height=550,
-        hovermode="x unified"
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#263445",
+            size=13
+        ),
+        title_font=dict(
+            color="#17365D",
+            size=20
+        ),
+        xaxis=dict(
+            title="Año",
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445"),
+            gridcolor="#E5EAF0"
+        ),
+        yaxis=dict(
+            title="Brecha salarial (%)",
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445"),
+            gridcolor="#E5EAF0",
+            zeroline=True,
+            zerolinecolor="#8795A5"
+        ),
+        legend=dict(
+            title=dict(
+                text="Sector económico",
+                font=dict(color="#263445")
+            ),
+            font=dict(color="#263445"),
+            bgcolor="#FFFFFF",
+            bordercolor="#DCE3EC",
+            borderwidth=1
+        ),
+        margin=dict(l=20, r=30, t=70, b=30),
+        height=650
     )
-
-    fig2 = aplicar_estilo(fig2)
 
     st.plotly_chart(
         fig2,
@@ -298,171 +388,217 @@ else:
     )
 
 
-    # Grafica 3: comparacion internacional
+# --------------------------------------------------
+# GRÁFICO 3: COMPARACIÓN INTERNACIONAL
+# --------------------------------------------------
 
-    st.markdown("## Comparación internacional")
+st.markdown("---")
+st.markdown("## Comparación internacional")
 
-    sector_comun = (
-        "Industry, construction and services "
-        "(except public administration, defense, compulsory social security)"
+sector_comun = (
+    "Industry, construction and services "
+    "(except public administration, defense, compulsory social security)"
+)
+
+comparacion = df[
+    (df["year"] == anio) &
+    (df["sector"] == sector_comun)
+].dropna(subset=["gap"])
+
+if comparacion.empty:
+
+    st.warning(
+        "No hay datos disponibles para la comparación internacional."
     )
 
-    comparacion = df[
-        (df["year"] == anio) &
-        (df["sector"] == sector_comun)
-    ].dropna(subset=["gap"]).copy()
+else:
 
-    if comparacion.empty:
+    fig3 = px.bar(
+        comparacion.sort_values("gap"),
+        x="gap",
+        y="country",
+        orientation="h",
+        color="gap",
+        color_continuous_scale="RdYlGn_r",
+        title=f"Brecha salarial por país · {anio}",
+        labels={
+            "gap": "Brecha salarial (%)",
+            "country": "País"
+        }
+    )
 
-        st.warning(
-            "No hay datos disponibles para la comparación internacional."
+    fig3.add_vline(
+        x=0,
+        line_dash="dash",
+        line_color="#263445"
+    )
+
+    fig3.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#263445",
+            size=13
+        ),
+        title_font=dict(
+            color="#17365D",
+            size=20
+        ),
+        xaxis=dict(
+            title="Brecha salarial (%)",
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445"),
+            gridcolor="#E5EAF0"
+        ),
+        yaxis=dict(
+            title="País",
+            tickfont=dict(color="#263445"),
+            title_font=dict(color="#263445")
+        ),
+        coloraxis_colorbar=dict(
+            title=dict(
+                text="Brecha (%)",
+                font=dict(color="#263445")
+            ),
+            tickfont=dict(color="#263445")
+        ),
+        margin=dict(l=20, r=30, t=70, b=30),
+        height=850
+    )
+
+    st.plotly_chart(
+        fig3,
+        use_container_width=True
+    )
+
+
+# --------------------------------------------------
+# MAPA EUROPEO
+# --------------------------------------------------
+
+st.markdown("---")
+st.markdown("## Brecha salarial en el mapa europeo")
+
+st.markdown(
+    f"Distribución geográfica de la brecha salarial por país en "
+    f"**{anio}**. Utiliza el filtro lateral para explorar "
+    "cómo cambia la situación a lo largo del tiempo."
+)
+
+df_mapa = df[
+    (df["year"] == anio) &
+    (df["sector"] == sector_comun)
+].dropna(subset=["gap"]).copy()
+
+if df_mapa.empty:
+
+    st.warning(
+        "No hay datos disponibles para el mapa en este año."
+    )
+
+else:
+
+    fig4 = px.choropleth(
+        df_mapa,
+        locations="country",
+        locationmode="country names",
+        color="gap",
+        hover_name="country",
+        color_continuous_scale="RdYlGn_r",
+        title=f"Brecha salarial de género en Europa ({anio})",
+        labels={
+            "gap": "Brecha salarial (%)",
+            "country": "País"
+        }
+    )
+
+    fig4.update_geos(
+        scope="europe",
+        showframe=False,
+        showcoastlines=True,
+        showcountries=True,
+        showland=True,
+        landcolor="#F5F7FA",
+        fitbounds="locations",
+        lataxis_range=[30, 72],
+        lonaxis_range=[-15, 40]
+    )
+
+    fig4.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#263445",
+            size=13
+        ),
+        title_font=dict(
+            color="#17365D",
+            size=20
+        ),
+        height=650,
+        margin=dict(l=0, r=20, t=70, b=0),
+        coloraxis_colorbar=dict(
+            title=dict(
+                text="Brecha salarial (%)",
+                font=dict(color="#263445")
+            ),
+            tickfont=dict(color="#263445")
         )
+    )
 
-    else:
-
-        fig3 = px.bar(
-            comparacion.sort_values("gap"),
-            x="gap",
-            y="country",
-            orientation="h",
-            color="gap",
-            color_continuous_scale="RdYlGn_r",
-            title=f"Brecha salarial por país · {anio}",
-            labels={
-                "gap": "Brecha salarial (%)",
-                "country": "País"
-            }
-        )
-
-        fig3.add_vline(
-            x=0,
-            line_dash="dash",
-            line_color="#526174"
-        )
-
-        fig3.update_layout(
-            height=800,
-            coloraxis_colorbar=dict(
-                title="Brecha (%)",
-                tickfont=dict(color="#526174")
-            )
-        )
-
-        fig3 = aplicar_estilo(fig3)
-
-        st.plotly_chart(
-            fig3,
-            use_container_width=True
-        )
+    st.plotly_chart(
+        fig4,
+        use_container_width=True
+    )
 
 
-    # Mapa europeo
+    # --------------------------------------------------
+    # INTERPRETACIÓN AUTOMÁTICA
+    # --------------------------------------------------
 
-    st.markdown("## Brecha salarial en el mapa europeo")
+    st.markdown("## ¿Qué observamos en Europa?")
+
+    df_interpretacion = df_mapa.sort_values("gap")
+
+    pais_menor = df_interpretacion.iloc[0]
+    pais_mayor = df_interpretacion.iloc[-1]
+
+    col1, col2 = st.columns(2)
+
+    col1.metric(
+        "Menor brecha salarial",
+        pais_menor["country"],
+        f"{pais_menor['gap']:.1f}%"
+    )
+
+    col2.metric(
+        "Mayor brecha salarial",
+        pais_mayor["country"],
+        f"{pais_mayor['gap']:.1f}%"
+    )
 
     st.markdown(
-        f"Distribución geográfica de la brecha salarial por país en {anio}. "
-        "Selecciona otro año en el filtro lateral para explorar su evolución."
+        f"En **{anio}**, la brecha salarial más elevada se registra "
+        f"en **{pais_mayor['country']} ({pais_mayor['gap']:.1f}%)**, "
+        f"mientras que el valor más bajo corresponde a "
+        f"**{pais_menor['country']} ({pais_menor['gap']:.1f}%)**. "
+        "Estas diferencias muestran la diversidad de estructuras "
+        "laborales y económicas entre países europeos."
     )
 
-    df_mapa = df[
-        (df["year"] == anio) &
-        (df["sector"] == sector_comun)
-    ].dropna(subset=["gap"]).copy()
 
-    if df_mapa.empty:
-
-        st.warning(
-            "No hay datos disponibles para el mapa en este año."
-        )
-
-    else:
-
-        fig4 = px.choropleth(
-            df_mapa,
-            locations="country",
-            locationmode="country names",
-            color="gap",
-            hover_name="country",
-            color_continuous_scale="RdYlGn_r",
-            title=f"Brecha salarial de género en Europa ({anio})",
-            labels={
-                "gap": "Brecha salarial (%)"
-            }
-        )
-
-        fig4.update_geos(
-            scope="europe",
-            showframe=False,
-            showcoastlines=True,
-            showcountries=True,
-            fitbounds="locations",
-            lataxis_range=[30, 72],
-            lonaxis_range=[-15, 40]
-        )
-
-        fig4.update_layout(
-            height=700,
-            margin=dict(l=0, r=0, t=50, b=0),
-            coloraxis_colorbar=dict(
-                title="Brecha salarial (%)",
-                tickfont=dict(color="#526174")
-            )
-        )
-
-        fig4 = aplicar_estilo(fig4)
-
-        st.plotly_chart(
-            fig4,
-            use_container_width=True
-        )
-
-
-        # Interpretacion automática del mapa
-
-        df_interpretacion = df_mapa.sort_values("gap")
-
-        pais_menor = df_interpretacion.iloc[0]
-        pais_mayor = df_interpretacion.iloc[-1]
-
-        st.markdown("## ¿Qué observamos en Europa?")
-
-        col1, col2 = st.columns(2)
-
-        col1.metric(
-            "Menor brecha salarial",
-            pais_menor["country"]
-        )
-
-        col1.caption(
-            f"Valor: {pais_menor['gap']:.1f}%"
-        )
-
-        col2.metric(
-            "Mayor brecha salarial",
-            pais_mayor["country"]
-        )
-
-        col2.caption(
-            f"Valor: {pais_mayor['gap']:.1f}%"
-        )
-
-        st.markdown(
-            f"En **{anio}**, la brecha salarial más elevada se registra en "
-            f"**{pais_mayor['country']} ({pais_mayor['gap']:.1f}%)**, "
-            f"mientras que el valor más bajo corresponde a "
-            f"**{pais_menor['country']} ({pais_menor['gap']:.1f}%)**. "
-            "Estas diferencias reflejan la diversidad de estructuras "
-            "laborales y económicas entre países europeos."
-        )
-
-
-# Fuente y notas metodologicas
+# --------------------------------------------------
+# FUENTE Y NOTAS METODOLÓGICAS
+# --------------------------------------------------
 
 st.markdown("---")
 
 st.caption(
-    "Fuente: Eurostat, dataset earn_gp_grgp2. "
+    "Fuente: Eurostat, dataset earn_gr_gpgr2. "
     "La brecha salarial no mide por sí sola discriminación salarial "
     "por igual trabajo. Los valores negativos indican que el promedio "
     "de remuneración horaria femenina supera al masculino. "
