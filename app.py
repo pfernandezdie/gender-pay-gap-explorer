@@ -8,6 +8,37 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #F5F7FA;
+        color: #1F2937;
+    }
+
+    h1, h2, h3 {
+        color: #17365D;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: white;
+        border: 1px solid #E1E7EF;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    section[data-testid="stSidebar"] {
+        background-color: #EAF0F6;
+    }
+
+    div[data-testid="stPlotlyChart"] {
+        background-color: white;
+        border-radius: 12px;
+        padding: 10px;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 @st.cache_data
 def cargar_datos():
     return pd.read_csv("gender_pay_gap.csv")
@@ -65,6 +96,17 @@ else:
         title=f"Brecha salarial por sector · {pais} · {anio}"
     )
     fig1.add_vline(x=0, line_dash="dash", line_color="black")
+    
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#1F2937"
+        )
+    )
+
     st.plotly_chart(fig1, use_container_width=True)
 
     evolucion = df[df["country"] == pais].dropna(subset=["gap"])
@@ -80,6 +122,17 @@ else:
         title=f"Evolución temporal · {pais}",
         labels={"year": "Año", "gap": "Brecha salarial (%)"}
     )
+    
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#1F2937"
+        )
+    )
+
     st.plotly_chart(fig2, use_container_width=True)
 
     sector_comun = (
@@ -100,6 +153,17 @@ else:
         title=f"Comparación internacional · {anio}",
         labels={"gap": "Brecha salarial (%)", "country": "País"}
     )
+
+    fig.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#1F2937"
+        )
+    )
+
     st.plotly_chart(fig3, use_container_width=True)
 
 
@@ -151,6 +215,16 @@ else:
             coloraxis_colorbar=dict(title="Brecha salarial (%)")
         )
 
+        fig.update_layout(
+            template="plotly_white",
+            paper_bgcolor="#FFFFFF",
+            plot_bgcolor="#FFFFFF",
+            font=dict(
+                family="Arial",
+                color="#1F2937"
+            )
+        )
+
         st.plotly_chart(fig4, use_container_width=True)
 
 
@@ -166,15 +240,16 @@ else:
 
         col1.metric(
             "Menor brecha salarial",
-            f"{pais_menor['country']}",
-            f"{pais_menor['gap']:.1f}%"
+            pais_menor["country"],
+            f"{pais_menor['gap']:.1f}%",
+            delta=None
         )
 
         col2.metric(
             "Mayor brecha salarial",
-            f"{pais_mayor['country']}",
+            pais_mayor["country"],
             f"{pais_mayor['gap']:.1f}%",
-            delta_color="inverse"
+            delta=None
         )
 
         st.markdown(
