@@ -97,7 +97,7 @@ else:
     )
     fig1.add_vline(x=0, line_dash="dash", line_color="black")
     
-    fig.update_layout(
+    fig1.update_layout(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
@@ -105,7 +105,7 @@ else:
             family="Arial",
             color="#1F2937"
         )
-    )
+    )    
 
     st.plotly_chart(fig1, use_container_width=True)
 
@@ -122,8 +122,8 @@ else:
         title=f"Evolución temporal · {pais}",
         labels={"year": "Año", "gap": "Brecha salarial (%)"}
     )
-    
-    fig.update_layout(
+
+    fig2.update_layout(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
@@ -131,7 +131,7 @@ else:
             family="Arial",
             color="#1F2937"
         )
-    )
+    ) 
 
     st.plotly_chart(fig2, use_container_width=True)
 
@@ -154,7 +154,7 @@ else:
         labels={"gap": "Brecha salarial (%)", "country": "País"}
     )
 
-    fig.update_layout(
+    fig3.update_layout(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
@@ -162,7 +162,7 @@ else:
             family="Arial",
             color="#1F2937"
         )
-    )
+    ) 
 
     st.plotly_chart(fig3, use_container_width=True)
 
@@ -215,15 +215,15 @@ else:
             coloraxis_colorbar=dict(title="Brecha salarial (%)")
         )
 
-        fig.update_layout(
-            template="plotly_white",
-            paper_bgcolor="#FFFFFF",
-            plot_bgcolor="#FFFFFF",
-            font=dict(
-                family="Arial",
-                color="#1F2937"
-            )
+    fig4.update_layout(
+        template="plotly_white",
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            color="#1F2937"
         )
+    )         
 
         st.plotly_chart(fig4, use_container_width=True)
 
@@ -239,10 +239,10 @@ else:
         col1, col2 = st.columns(2)
 
         col1.metric(
-            "Menor brecha salarial",
-            pais_menor["country"],
-            f"{pais_menor['gap']:.1f}%",
-            delta=None
+          "Menor brecha salarial",
+          pais_menor["country"],
+          f"{pais_menor['gap']:.1f}%",
+          delta=None
         )
 
         col2.metric(
