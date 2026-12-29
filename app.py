@@ -20,36 +20,32 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Fondo y texto general */
+/* FONDO Y TEXTO GENERAL */
 .stApp {
-    background-color: #F5F7FA;
-    color: #263445;
+    background-color: #F5F7FA !important;
+    color: #263445 !important;
 }
 
-html, body, [class*="css"] {
-    color: #263445;
+h1, h2, h3, h4, p, label {
+    color: #263445 !important;
 }
 
-h1, h2, h3, h4, p, label, span {
-    color: #263445;
-}
-
-/* Cabecera superior */
+/* CABECERA */
 header[data-testid="stHeader"] {
-    background-color: #F5F7FA;
+    background-color: #F5F7FA !important;
 }
 
 [data-testid="stToolbar"] {
-    background-color: #F5F7FA;
+    background-color: #F5F7FA !important;
 }
 
-/* Sidebar */
+/* SIDEBAR */
 section[data-testid="stSidebar"] {
-    background-color: #EAF0F6;
+    background-color: #EAF0F6 !important;
 }
 
 section[data-testid="stSidebar"] > div {
-    background-color: #EAF0F6;
+    background-color: #EAF0F6 !important;
 }
 
 section[data-testid="stSidebar"] h1,
@@ -60,73 +56,115 @@ section[data-testid="stSidebar"] label {
     color: #263445 !important;
 }
 
-/* Selectores: país y sector */
+/* SELECTORES: PAÍS Y SECTOR */
 div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
-    color: #263445 !important;
-    border: 1px solid #C9D3E0 !important;
+    border: 1px solid #B8C5D6 !important;
     border-radius: 8px !important;
+    color: #263445 !important;
+    box-shadow: none !important;
 }
 
 div[data-baseweb="select"] input {
     color: #263445 !important;
+    -webkit-text-fill-color: #263445 !important;
+    background-color: #FFFFFF !important;
+}
+
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] span {
+    color: #263445 !important;
+    -webkit-text-fill-color: #263445 !important;
 }
 
 div[data-baseweb="select"] svg {
     fill: #263445 !important;
 }
 
-/* Opciones desplegables */
-div[data-baseweb="popover"] {
+/* SELECTORES EN SIDEBAR */
+section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
-}
-
-div[data-baseweb="popover"] li {
-    background-color: #FFFFFF !important;
+    border: 1px solid #B8C5D6 !important;
     color: #263445 !important;
 }
 
-/* Slider */
+/* MENÚ DESPLEGABLE */
+div[data-baseweb="popover"],
+div[data-baseweb="menu"],
+ul[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+}
+
+li[role="option"],
+div[role="option"] {
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+    -webkit-text-fill-color: #263445 !important;
+}
+
+li[role="option"]:hover,
+div[role="option"]:hover {
+    background-color: #EAF0F6 !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+}
+
+/* SLIDER */
 div[data-testid="stSlider"] p {
     color: #263445 !important;
 }
 
-/* Métricas */
+/* MÉTRICAS */
 [data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE3EC;
-    padding: 18px;
-    border-radius: 12px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE3EC !important;
+    padding: 18px !important;
+    border-radius: 12px !important;
 }
 
-[data-testid="stMetricLabel"] p {
+/* TÍTULOS DE MÉTRICAS */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] div {
     color: #526174 !important;
+    -webkit-text-fill-color: #526174 !important;
 }
 
-[data-testid="stMetricValue"] {
+/* VALORES NUMÉRICOS */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div,
+[data-testid="stMetricValue"] p {
     color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+    font-weight: 600 !important;
 }
 
-[data-testid="stMetricDelta"] {
-    color: #526174 !important;
+/* PORCENTAJES Y DELTAS */
+[data-testid="stMetricDelta"],
+[data-testid="stMetricDelta"] p,
+[data-testid="stMetricDelta"] div,
+[data-testid="stMetricDelta"] span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-weight: 600 !important;
 }
 
-/* Gráficos */
+/* GRÁFICOS */
 div[data-testid="stPlotlyChart"] {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE3EC;
-    border-radius: 12px;
-    padding: 10px;
+    background-color: #FFFFFF !important;
+    border: 1px solid #DCE3EC !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
 }
 
-/* Texto auxiliar */
+/* TEXTO AUXILIAR */
 .stCaption {
     color: #526174 !important;
 }
 
-/* Separadores */
+/* SEPARADORES */
 hr {
-    border-color: #DCE3EC;
+    border-color: #DCE3EC !important;
 }
 
 </style>
@@ -246,9 +284,11 @@ else:
         f"{datos['gap'].min():.1f}%"
     )
 
-    st.markdown("## Brecha salarial por sector")
+    # --------------------------------------------------
+    # GRÁFICO 1: BRECHA POR SECTOR
+    # --------------------------------------------------
 
-    # Gráfico 1: comparación de sectores
+    st.markdown("## Brecha salarial por sector")
 
     fig1 = px.bar(
         datos.sort_values("gap"),
