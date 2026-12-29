@@ -244,7 +244,7 @@ else:
         )
     )         
 
-        st.plotly_chart(fig4, use_container_width=True)
+st.plotly_chart(fig4, use_container_width=True)
 
 
 # Interpretación automática del mapa
